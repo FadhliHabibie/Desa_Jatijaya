@@ -4,35 +4,60 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Website Desa Jatijaya, Kecamatan Gunungtanjung, Kabupaten Tasikmalaya, Jawa Barat." />
+    <meta name="description" content="Website Desa Jatijaya, Kecamatan Gunungtanjung, Kabupaten Tasikmalaya — profil desa, struktur organisasi, data penduduk, APBDes, berita, galeri, dan peta desa." />
+    <meta name="application-name" content="Desa Jatijaya" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://desa-jatijaya.vercel.app/" />
     <meta property="og:url" content="https://desa-jatijaya.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:site_name" content="Desa Jatijaya" />
-    <meta property="og:title" content="Desa Jatijaya - Gunungtanjung, Tasikmalaya" />
-    <meta property="og:description" content="Website Desa Jatijaya, Kecamatan Gunungtanjung, Kabupaten Tasikmalaya, Jawa Barat. Profil desa, transparansi, berita, dan peta desa." />
+    <meta property="og:title" content="Website Desa Jatijaya — Gunungtanjung, Tasikmalaya" />
+    <meta property="og:description" content="Website Desa Jatijaya, Kecamatan Gunungtanjung, Kabupaten Tasikmalaya — profil desa, struktur organisasi, data penduduk, APBDes, berita, galeri, dan peta desa." />
+    <meta property="og:image" content="https://desa-jatijaya.vercel.app/favicon.png" />
+    <meta property="og:image:alt" content="Logo Kabupaten Tasikmalaya" />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Website Desa Jatijaya — Gunungtanjung, Tasikmalaya" />
+    <meta name="twitter:description" content="Website Desa Jatijaya, Kecamatan Gunungtanjung, Kabupaten Tasikmalaya — profil desa, struktur organisasi, data penduduk, APBDes, berita, galeri, dan peta desa." />
+    <meta name="twitter:image" content="https://desa-jatijaya.vercel.app/favicon.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "GovernmentOrganization",
-        "name": "Pemerintah Desa Jatijaya",
-        "description": "Website Desa Jatijaya, Kecamatan Gunungtanjung, Kabupaten Tasikmalaya, Jawa Barat.",
-        "areaServed": {
-          "@type": "AdministrativeArea",
-          "name": "Desa Jatijaya, Kecamatan Gunungtanjung, Kabupaten Tasikmalaya, Jawa Barat"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -7.40949974,
-          "longitude": 108.31164433
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://desa-jatijaya.vercel.app/#website",
+            "name": "Desa Jatijaya",
+            "alternateName": ["Website Desa Jatijaya", "desa-jatijaya.vercel.app"],
+            "url": "https://desa-jatijaya.vercel.app/",
+            "description": "Website Desa Jatijaya, Kecamatan Gunungtanjung, Kabupaten Tasikmalaya — profil desa, struktur organisasi, data penduduk, APBDes, berita, galeri, dan peta desa.",
+            "inLanguage": "id-ID",
+            "publisher": { "@id": "https://desa-jatijaya.vercel.app/#pemerintah-desa" }
+          },
+          {
+            "@type": "GovernmentOrganization",
+            "@id": "https://desa-jatijaya.vercel.app/#pemerintah-desa",
+            "name": "Pemerintah Desa Jatijaya",
+            "url": "https://desa-jatijaya.vercel.app/",
+            "logo": "https://desa-jatijaya.vercel.app/favicon.png",
+            "description": "Website Desa Jatijaya, Kecamatan Gunungtanjung, Kabupaten Tasikmalaya — profil desa, struktur organisasi, data penduduk, APBDes, berita, galeri, dan peta desa.",
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Desa Jatijaya, Kecamatan Gunungtanjung, Kabupaten Tasikmalaya, Jawa Barat"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": -7.40949974,
+              "longitude": 108.31164433
+            }
+          }
+        ]
       }
     </script>
-    <link rel="icon" href="data:," />
-    <title>Desa Jatijaya — Gunungtanjung, Tasikmalaya</title>
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <title>Website Desa Jatijaya — Gunungtanjung, Tasikmalaya</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -119,10 +144,19 @@
       .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; font-weight: 800; letter-spacing: -0.01em; }
       .brand-mark {
         width: 38px; height: 38px; flex: none; border-radius: 11px;
-        background: var(--green-deep); color: #f3e9c8;
         display: grid; place-items: center;
-        font-family: "Lora", Georgia, serif; font-size: 1.15rem; font-weight: 700;
       }
+      .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+      .footer-brand-baris { display: flex; align-items: center; gap: 0.8rem; }
+      .footer-brand-baris img { width: 54px; height: 54px; flex: none; border-radius: 12px; background: #fff; padding: 3px; object-fit: contain; }
+      .footer-kredit-kkn {
+        display: flex; align-items: center; gap: 0.8rem;
+        margin-top: 1.1rem; padding-top: 1.1rem;
+        border-top: 1px solid rgba(238, 244, 226, 0.18);
+      }
+      .footer-kredit-kkn img { width: 48px; height: 48px; flex: none; border-radius: 50%; background: #fff; }
+      .footer-kredit-kkn strong { display: block; font-size: 0.95rem; color: #eef5e2; line-height: 1.35; }
+      .footer-kredit-kkn span { display: block; font-size: 0.85rem; color: #a9c79b; }
       .brand small { display: block; font-weight: 600; font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.02em; line-height: 1.2; }
       .brand-name { line-height: 1.15; }
       .nav-links { display: flex; gap: 0.25rem; }
@@ -769,8 +803,8 @@
       .brand { color: #fff; font-size: 1.22rem; text-shadow: 0 1px 10px rgba(0,0,0,0.35); }
       .brand small { color: #dcead2; font-size: 0.82rem; font-weight: 500; }
       .brand-mark {
-        width: 54px; height: 54px; border-radius: 14px; font-size: 1.55rem;
-        background: var(--terra); color: #fff;
+        width: 54px; height: 54px; border-radius: 14px;
+        background: #fff; padding: 3px;
         box-shadow: 0 8px 20px rgba(0,0,0,0.25);
       }
       .nav-links { gap: 0.4rem; align-items: center; }
@@ -889,7 +923,7 @@
         padding-right: clamp(0rem, 6vw, 6rem);
       }
       .jelajahi-kartu a {
-        position: relative; display: block; text-decoration: none;
+        position: relative; display: flex; flex-direction: column; text-decoration: none;
         background: var(--surface); border: 1px solid var(--line);
         border-radius: 16px; min-height: 184px; padding: 1.3rem;
         box-shadow: 0 16px 38px rgba(18,61,37,0.10);
@@ -909,12 +943,12 @@
       .jelajahi-kartu a:nth-child(2) svg { color: var(--terra); }
       .jelajahi-kartu a:nth-child(3) svg { color: var(--gold); }
       .jelajahi-kartu .label {
-        position: absolute; left: 1.3rem; bottom: 2.5rem; right: 1.3rem;
+        margin-top: auto; padding-top: 0.9rem;
         font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
         font-size: 1.02rem; color: var(--ink); line-height: 1.35;
       }
       .jelajahi-kartu .sub {
-        position: absolute; left: 1.3rem; bottom: 1.15rem; right: 1.3rem;
+        margin-top: 0.25rem;
         font-size: 0.85rem; color: var(--ink-soft); font-weight: 600;
         line-height: 1.45; letter-spacing: 0.01em;
       }
@@ -971,25 +1005,32 @@
         font-weight: 700; font-size: 0.88rem; padding: 0.55rem 0.6rem; margin-top: 0.7rem;
       }
 
-      /* ---------- Statistik: kartu split angka | label ---------- */
-      .data-card { margin-top: 1.6rem; border: 0; box-shadow: none; background: transparent; padding: 0; }
-      .data-card h3 { font-size: 1.7rem; text-transform: uppercase; color: var(--green); margin-bottom: 1.4rem; }
-      .data-grid { grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+      /* ---------- Administrasi Penduduk: kartu statistik minimalis ---------- */
+      .data-card { margin-top: 2.2rem; border: 0; box-shadow: none; background: transparent; padding: 0; }
+      .data-card h3 {
+        display: flex; align-items: center; gap: 0.6rem;
+        font-size: clamp(1.35rem, 3vw, 1.7rem); text-transform: uppercase;
+        color: var(--green); margin: 0 0 0.6rem; line-height: 1.25;
+      }
+      .data-card h3 svg { width: 26px; height: 26px; }
+      .data-card .data-intro { color: var(--ink-soft); margin: 0 0 1.4rem; max-width: 46rem; line-height: 1.7; }
+      .data-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
       .data-row {
-        padding: 0; border: 0; border-radius: 6px; overflow: hidden;
-        background: var(--surface); box-shadow: 0 14px 34px rgba(18,61,37,0.10);
-        align-items: stretch; min-height: 118px;
+        display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem;
+        padding: 1.05rem 1.15rem; border: 1px solid var(--line); border-radius: 14px;
+        background: var(--surface); min-height: 0;
+        box-shadow: 0 6px 18px rgba(18,61,37,0.05);
+      }
+      .data-row .k {
+        order: 0; flex: none; display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 0;
       }
       .data-row .v {
-        order: -1; flex: 0 0 42%; display: grid; place-items: center; text-align: center;
-        background: linear-gradient(150deg, var(--green) 0%, var(--green-deep) 85%);
-        color: #fff; font-size: 1.9rem; font-weight: 800; padding: 1rem 0.6rem; line-height: 1.15;
+        order: 1; flex: none; display: block; text-align: left;
+        background: none; color: var(--ink); padding: 0;
+        font-size: 1.45rem; font-weight: 800; line-height: 1.2;
       }
-      .data-row .v.belum { color: #dcead2; font-size: 1.05rem; font-style: normal; font-weight: 700; }
-      .data-row .k {
-        flex: 1; display: grid; place-items: center; text-align: center;
-        font-weight: 800; font-size: 1.08rem; color: var(--ink); padding: 1rem;
-      }
+      .data-row .v.belum { color: var(--ink-soft); font-size: 1rem; font-style: italic; font-weight: 600; }
 
       /* ---------- APBDes: ilustrasi kiri, kartu nilai kanan ---------- */
       .transparency-section { background: var(--bg); border-block: 0; }
@@ -1162,7 +1203,8 @@
         .dropdown a { color: #eef4e2; }
         .dropdown a:hover { background: rgba(255,255,255,0.14); color: #fff; }
         .hero-nav { display: none; }
-        .transparency-grid, .data-grid { grid-template-columns: 1fr; }
+        .transparency-grid { grid-template-columns: 1fr; }
+        .data-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
         .apb-ilustrasi { grid-row: auto; min-height: 280px; }
         .profil-grid { grid-template-columns: 1fr; }
         section.block { scroll-margin-top: 84px; }
@@ -1175,8 +1217,18 @@
         .jelajahi-kartu a:nth-child(3), .jelajahi-kartu a:nth-child(4) { transform: none; }
         .jelajahi-kartu a:nth-child(3):hover, .jelajahi-kartu a:nth-child(4):hover { transform: translateY(-5px); }
         .jelajahi-kartu svg { width: 52px; height: 52px; margin-top: -0.25rem; }
-        .jelajahi-kartu a { min-height: 150px; padding: 1rem; }
-        .hero-inner { padding-block: 7rem 5.5rem; }
+        .jelajahi-kartu a { min-height: 176px; padding: 1rem; }
+        .jelajahi-kartu .label { font-size: 0.95rem; }
+        .jelajahi-kartu .sub { font-size: 0.82rem; }
+        .brand-mark { width: 46px; height: 46px; }
+        .brand-name { font-size: 1rem; }
+        .brand small { font-size: 0.72rem; white-space: nowrap; }
+        .hero h1 { font-size: clamp(2.3rem, 11vw, 2.9rem); }
+        .hero-inner { padding-block: 6.5rem 5rem; }
+        .info-item { padding: 1rem; }
+        .riwayat-kades { overflow-x: auto; }
+        .riwayat-kades table { min-width: 420px; }
+        .footer-bawah { padding-bottom: 5.5rem; }
         .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
         #struktur-organisasi .perangkat-list { grid-template-columns: 1fr; }
         .map-frame { min-height: 380px; }
@@ -1344,7 +1396,7 @@
       }
       .detail-desa {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-        padding: 1.7rem; box-shadow: 0 14px 36px rgba(18,61,37,0.08);
+        padding: 1.5rem; box-shadow: 0 6px 18px rgba(18,61,37,0.05);
       }
       .detail-desa h3 { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 800; color: var(--green); }
       .detail-desa h4 {
@@ -1357,21 +1409,26 @@
       .batas-list .nama-desa { font-weight: 700; text-align: right; }
       .dusun-list { grid-template-columns: 1fr 1fr; }
       .dusun-list li {
-        background: var(--green-soft); border-radius: 10px; padding: 0.6rem 0.85rem;
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 10px; padding: 0.55rem 0.85rem;
         font-weight: 700; font-size: 0.93rem;
       }
       .dusun-list .nomor { color: var(--terra); font-weight: 800; margin-right: 0.4rem; }
-      .bar-row { display: grid; grid-template-columns: 9.5rem 1fr 4.6rem; gap: 0.8rem; align-items: center; margin-bottom: 0.55rem; font-size: 0.92rem; }
+      .bar-row { display: grid; grid-template-columns: 9.5rem 1fr 4.2rem; gap: 0.8rem; align-items: center; margin-bottom: 0.65rem; font-size: 0.92rem; }
       .bar-row .bar-label { color: var(--ink-soft); }
       .bar-row .bar-nilai { font-weight: 800; text-align: right; white-space: nowrap; }
-      .bar-track { height: 12px; border-radius: 99px; background: var(--green-soft); overflow: hidden; }
+      .bar-track { height: 8px; border-radius: 99px; background: var(--green-soft); overflow: hidden; }
       .bar-isi { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--green), var(--gold)); }
       .bar-isi.terra { background: linear-gradient(90deg, var(--terra), var(--gold)); }
       .catatan-data { color: var(--ink-soft); font-size: 0.88rem; margin: 1rem 0 0; }
       @media (max-width: 900px) { .detail-desa-grid { grid-template-columns: 1fr; } }
       @media (max-width: 560px) {
-        .dusun-list { grid-template-columns: 1fr; }
-        .bar-row { grid-template-columns: 7.2rem 1fr 4rem; gap: 0.55rem; font-size: 0.86rem; }
+        .data-row { padding: 0.9rem 1rem; }
+        .data-row .v { font-size: 1.2rem; }
+        .data-row:last-child { grid-column: 1 / -1; }
+        .detail-desa { padding: 1.2rem; }
+        .dusun-list { grid-template-columns: 1fr 1fr; }
+        .bar-row { grid-template-columns: 6.8rem 1fr 3.4rem; gap: 0.55rem; font-size: 0.85rem; }
       }
 
     </style>
@@ -1380,7 +1437,7 @@
     <header class="nav">
       <div class="wrap nav-inner">
         <a class="brand" href="#home" aria-label="Desa Jatijaya — kembali ke Beranda">
-          <span class="brand-mark" aria-hidden="true">J</span>
+          <span class="brand-mark"><img src="favicon.png" alt="Logo Kabupaten Tasikmalaya" width="54" height="54" /></span>
           <span class="brand-name">Desa Jatijaya<small>Gunungtanjung · Tasikmalaya</small></span>
         </a>
         <button class="tema-toggle" id="tema-toggle" type="button"
@@ -1591,7 +1648,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
               Administrasi Penduduk
             </h3>
-            <p style="color:var(--ink-soft);margin:-0.6rem 0 1.6rem;max-width:44rem">Data wilayah dan kependudukan Desa Jatijaya berdasarkan dokumen profil desa: luas 448,2 hektare, terbagi menjadi 6 kedusunan dan 19 Rukun Tetangga, dengan hasil usaha produktif mayoritas di bidang pertanian dan kerajinan.</p>
+            <p class="data-intro">Data wilayah dan kependudukan Desa Jatijaya berdasarkan dokumen profil desa: luas 448,2 hektare, terbagi menjadi 6 kedusunan dan 19 Rukun Tetangga, dengan hasil usaha produktif mayoritas di bidang pertanian dan kerajinan.</p>
             <div class="data-grid">
               <div class="data-row"><span class="k">Kecamatan</span><span class="v">Gunungtanjung</span></div>
               <div class="data-row"><span class="k">Kabupaten</span><span class="v">Tasikmalaya</span></div>
@@ -1601,7 +1658,7 @@
               <div class="data-row"><span class="k">Jumlah penduduk</span><span class="v">4.764 jiwa</span></div>
               <div class="data-row"><span class="k">Jumlah dusun</span><span class="v">6 dusun</span></div>
               <div class="data-row"><span class="k">Jumlah RT</span><span class="v">19 RT</span></div>
-              <div class="data-row"><span class="k">Mata pencaharian utama</span><span class="v" style="font-size:1.25rem">Pertanian &amp; Kerajinan</span></div>
+              <div class="data-row"><span class="k">Mata pencaharian utama</span><span class="v">Pertanian &amp; Kerajinan</span></div>
             </div>
           </article>
         
@@ -1960,12 +2017,22 @@
     <footer>
       <div class="wrap footer-inner">
         <div>
-          <p class="footer-brand">Desa Jatijaya</p>
+          <div class="footer-brand-baris">
+            <img src="favicon.png" alt="Logo Kabupaten Tasikmalaya" width="54" height="54" loading="lazy" />
+            <p class="footer-brand">Desa Jatijaya</p>
+          </div>
           <p class="footer-sub">
             Pemerintah Desa Jatijaya<br />
             Kecamatan Gunungtanjung, Kabupaten Tasikmalaya,<br />
             Provinsi Jawa Barat 46418
           </p>
+          <div class="footer-kredit-kkn">
+            <img src="logo-kkn-54.png" alt="Logo KKN UNSIL 54 Desa Jatijaya" width="48" height="48" loading="lazy" />
+            <div>
+              <strong>Dikembangkan oleh KKN UNSIL 54</strong>
+              <span>Kelompok 54 · Universitas Siliwangi 2026/2027</span>
+            </div>
+          </div>
         </div>
         <div>
           <h3>Hubungi Kami</h3>
