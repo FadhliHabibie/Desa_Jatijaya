@@ -1528,6 +1528,7 @@
           <a href="#statistik" data-nav="statistik">Statistik</a>
           <a href="#berita" data-nav="berita">Berita</a>
           <a href="#galeri" data-nav="galeri">Galeri</a>
+          <a href="#umkm" data-nav="umkm" id="nav-umkm" hidden>UMKM</a>
           <a href="#map" data-nav="map">Peta</a>
         </nav>
       </div>
@@ -1823,7 +1824,7 @@
             </div>
           </div>
 
-          <div class="umkm-head" id="umkm-head" hidden>
+          <div class="umkm-head" id="umkm" hidden>
             <h3>UMKM Desa Jatijaya</h3>
             <p>Usaha warga Desa Jatijaya yang dapat dikunjungi dan dihubungi langsung oleh masyarakat.</p>
           </div>
@@ -3451,7 +3452,8 @@
               var grid = $("umkm-grid");
               grid.textContent = "";
               hasil.data.forEach(function (item) { grid.appendChild(kartuUmkm(item)); });
-              $("umkm-head").hidden = false;
+              $("umkm").hidden = false;
+              $("nav-umkm").hidden = false;
               grid.hidden = false;
             })
             .catch(function () { /* kartu contoh tetap tampil */ });
