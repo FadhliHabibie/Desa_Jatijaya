@@ -1432,6 +1432,26 @@
         .bar-row { grid-template-columns: 6.8rem 1fr 3.4rem; gap: 0.55rem; font-size: 0.85rem; }
       }
 
+
+      /* ---------- Foto perangkat desa ---------- */
+      #struktur-organisasi .perangkat-list li.ada-foto::before { content: none; }
+      #struktur-organisasi .foto-perangkat {
+        width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: top center;
+        display: block; background: var(--green-soft);
+      }
+      .profil-grid .card:first-child.ada-foto::before { content: none; }
+      .foto-sambutan {
+        position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+        width: 300px; height: 300px; border-radius: 50%; object-fit: cover;
+        object-position: top center; border: 8px solid var(--green-soft);
+        box-shadow: 0 24px 48px rgba(18,61,37,0.28);
+      }
+      @media (max-width: 900px) {
+        .foto-sambutan {
+          position: static; transform: none; width: 210px; height: 210px;
+          margin-bottom: 1.6rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1561,7 +1581,8 @@
           </div>
 
           <div class="profil-grid">
-            <article class="card">
+            <article class="card ada-foto">
+              <img class="foto-sambutan" src="foto-perangkat/kepala-desa-ruswandi.jpg" alt="Ruswandi, Kepala Desa Jatijaya" loading="lazy" />
               <h3>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20l1.1-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>
                 Sambutan Kepala Desa
@@ -1625,7 +1646,7 @@
                 Struktur Organisasi
               </h3>
               <ul class="perangkat-list">
-                <li><span class="jabatan">Kepala Desa</span><span class="nama">Ruswandi</span></li>
+                <li class="ada-foto"><img class="foto-perangkat" src="foto-perangkat/kepala-desa-ruswandi.jpg" alt="Foto Ruswandi, Kepala Desa Jatijaya" loading="lazy" /><span class="jabatan">Kepala Desa</span><span class="nama">Ruswandi</span></li>
                 <li><span class="jabatan">Sekretaris Desa</span><span class="nama">Iing Supriadi</span></li>
                 <li><span class="jabatan">Kaur Tata Usaha</span><span class="nama">Uyat</span></li>
                 <li><span class="jabatan">Kaur Keuangan</span><span class="nama">Asep Syaiful Uyun</span></li>
