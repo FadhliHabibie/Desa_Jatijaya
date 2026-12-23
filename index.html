@@ -1827,7 +1827,7 @@
             <h3>UMKM Desa Jatijaya</h3>
             <p>Usaha warga Desa Jatijaya yang dapat dikunjungi dan dihubungi langsung oleh masyarakat.</p>
           </div>
-          <div class="umkm-grid">
+          <div class="umkm-grid" id="umkm-grid">
             <article class="umkm-card">
               <div class="umkm-foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v8l-7 4-7-4V7l7-4z"/><path d="M12 3v16M5 7l7 4 7-4"/></svg></div>
               <div class="umkm-isi">
@@ -2156,6 +2156,7 @@
           <div class="admin-tabs" role="tablist" aria-label="Menu panel admin">
             <button class="admin-tab" type="button" role="tab" id="tab-berita" aria-controls="panel-berita" aria-selected="true" data-tab="berita">Berita</button>
             <button class="admin-tab" type="button" role="tab" id="tab-galeri" aria-controls="panel-galeri" aria-selected="false" data-tab="galeri">Galeri</button>
+            <button class="admin-tab" type="button" role="tab" id="tab-umkm" aria-controls="panel-umkm" aria-selected="false" data-tab="umkm">UMKM</button>
           </div>
 
           <!-- Tab Berita -->
@@ -2270,6 +2271,66 @@
               <div id="admin-galeri-list"><p class="admin-kosong">Memuat daftar foto…</p></div>
             </div>
           </section>
+
+          <section id="panel-umkm" role="tabpanel" aria-labelledby="tab-umkm" hidden>
+            <div class="admin-card">
+              <h3 id="form-umkm-judul">Tambah UMKM</h3>
+              <p class="petunjuk">Isi data usaha warga. UMKM yang tersimpan dengan status Terbit langsung tampil di bagian Potensi Desa untuk warga, lengkap dengan tombol WhatsApp ke pemiliknya.</p>
+              <form id="form-umkm" novalidate>
+                <input id="umkm-id" type="hidden" />
+                <input id="umkm-foto-url" type="hidden" />
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="umkm-nama">Nama usaha *</label>
+                    <input id="umkm-nama" type="text" required maxlength="150" placeholder="Contoh: Madu Hutan Jatijaya" />
+                  </div>
+                  <div class="field">
+                    <label for="umkm-kategori">Kategori</label>
+                    <input id="umkm-kategori" type="text" maxlength="60" placeholder="Contoh: Peternakan, Pengolahan, Kerajinan" />
+                  </div>
+                  <div class="field penuh">
+                    <label for="umkm-deskripsi">Deskripsi</label>
+                    <textarea id="umkm-deskripsi" maxlength="600" placeholder="Produk/jasa yang ditawarkan, keunggulan, kisaran harga (opsional)"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="umkm-pemilik">Nama pemilik</label>
+                    <input id="umkm-pemilik" type="text" maxlength="120" placeholder="Contoh: Pak Haji Ahmad" />
+                  </div>
+                  <div class="field">
+                    <label for="umkm-lokasi">Lokasi / dusun</label>
+                    <input id="umkm-lokasi" type="text" maxlength="150" placeholder="Contoh: Dusun II Neglasari" />
+                  </div>
+                  <div class="field">
+                    <label for="umkm-whatsapp">Nomor WhatsApp pemilik</label>
+                    <input id="umkm-whatsapp" type="tel" maxlength="20" placeholder="Contoh: 0812xxxxxxxx" />
+                  </div>
+                  <div class="field">
+                    <label for="umkm-status">Status</label>
+                    <select id="umkm-status">
+                      <option value="terbit">Terbit</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                  <div class="field penuh">
+                    <label for="umkm-foto">Foto usaha/produk <span class="bantuan">(JPG/PNG/WebP, maks 5 MB, opsional)</span></label>
+                    <input id="umkm-foto" type="file" accept="image/*" />
+                    <img id="umkm-foto-saat-ini" class="foto-saat-ini" alt="Foto UMKM saat ini" hidden />
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit" id="umkm-simpan">Simpan UMKM</button>
+                  <button class="btn btn-outline" type="button" id="umkm-batal" hidden>Batal Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-card">
+              <h3>Daftar UMKM</h3>
+              <p class="petunjuk">UMKM berstatus Terbit tampil di Potensi Desa. Draft hanya terlihat di panel ini.</p>
+              <div id="admin-umkm-list"><p class="admin-kosong">Memuat daftar UMKM…</p></div>
+            </div>
+          </section>
+
         </div>
       </div>
     </div>
@@ -2627,7 +2688,8 @@
 
         /* ===================== TRANSPARANSI PUBLIK ===================== */
                 function muatDataPublik() {
-          return muatBeritaPublik().then(function () { return muatGaleriPublik(); });
+          return muatBeritaPublik().then(function () { return muatGaleriPublik(); })
+            .then(function () { return muatUmkmPublik(); });
         }
 
         /* ===================== PANEL ADMIN ===================== */
@@ -2635,6 +2697,7 @@
         var adminRow = null;
         var adminBerita = [];
         var adminGaleri = [];
+        var adminUmkm = [];
 
         function pesanAdmin(teks, jenis) {
           var el = $("admin-message");
@@ -2866,7 +2929,7 @@
             document.querySelectorAll(".admin-tab").forEach(function (t) {
               t.setAttribute("aria-selected", t === tab ? "true" : "false");
             });
-            ["berita", "galeri"].forEach(function (nama) {
+            ["berita", "galeri", "umkm"].forEach(function (nama) {
               $("panel-" + nama).hidden = nama !== tab.dataset.tab;
             });
           });
@@ -3063,6 +3126,7 @@
           if (!db) return;
           muatAdminBerita();
           muatAdminGaleri();
+          muatAdminUmkm();
         }
 
 
@@ -3360,6 +3424,227 @@
                 pesanAdmin("Tabel galeri belum dibuat di Supabase. Jalankan berkas supabase-galeri.sql di SQL Editor Supabase (sekali saja), lalu coba lagi.", "gagal");
               } else {
                 pesanAdmin(pesanError(error, "Gagal menyimpan foto galeri. Coba lagi."), "gagal");
+              }
+            })
+            .then(function () { setSibuk(form, false); });
+        });
+
+
+        /* ===================== UMKM DESA ===================== */
+        function nomorWa(nomor) {
+          var digit = String(nomor || "").replace(/[^0-9]/g, "");
+          if (digit.indexOf("0") === 0) digit = "62" + digit.slice(1);
+          return digit.length >= 10 ? digit : "";
+        }
+        function kartuUmkm(item) {
+          var card = buatEl("article", "umkm-card");
+          var fotoWrap = buatEl("div", "umkm-foto");
+          var foto = urlAman(item.foto_url);
+          if (foto) {
+            var img = buatEl("img");
+            img.src = foto;
+            img.alt = "Foto " + (item.nama || "UMKM Desa Jatijaya");
+            img.loading = "lazy";
+            fotoWrap.appendChild(img);
+          } else {
+            fotoWrap.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 6l1.5-3h15L21 6c0 1.7-1.3 3-3 3-1.2 0-2.2-.7-2.7-1.7C14.8 8.3 13.5 9 12 9s-2.8-.7-3.3-1.7C8.2 8.3 7.2 9 6 9 4.3 9 3 7.7 3 6z"/><path d="M9.5 20v-5h5v5"/></svg>';
+          }
+          card.appendChild(fotoWrap);
+          var isi = buatEl("div", "umkm-isi");
+          if (item.kategori) isi.appendChild(buatEl("span", "umkm-kategori", item.kategori));
+          isi.appendChild(buatEl("h4", "", item.nama || "UMKM Desa Jatijaya"));
+          if (item.deskripsi) isi.appendChild(buatEl("p", "", item.deskripsi));
+          var meta = buatEl("div", "umkm-meta");
+          if (item.pemilik) {
+            var sp = buatEl("span");
+            sp.appendChild(buatEl("strong", "", "Pemilik: "));
+            sp.appendChild(document.createTextNode(item.pemilik));
+            meta.appendChild(sp);
+          }
+          if (item.lokasi) {
+            var sl = buatEl("span");
+            sl.appendChild(buatEl("strong", "", "Lokasi: "));
+            sl.appendChild(document.createTextNode(item.lokasi));
+            meta.appendChild(sl);
+          }
+          isi.appendChild(meta);
+          var wa = nomorWa(item.whatsapp);
+          if (wa) {
+            var a = buatEl("a", "umkm-wa", "Hubungi via WhatsApp");
+            a.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(
+              "Assalamu'alaikum, saya melihat " + (item.nama || "usaha Bapak/Ibu") +
+              " di Website Desa Jatijaya. Saya ingin bertanya lebih lanjut.");
+            a.target = "_blank";
+            a.rel = "noopener";
+            isi.appendChild(a);
+          }
+          card.appendChild(isi);
+          return card;
+        }
+        function muatUmkmPublik() {
+          if (!db) return Promise.resolve();
+          return db.from("umkm").select("*")
+            .eq("status", "terbit")
+            .order("created_at", { ascending: true })
+            .then(function (hasil) {
+              if (hasil.error || !hasil.data || !hasil.data.length) return;
+              var grid = $("umkm-grid");
+              grid.textContent = "";
+              hasil.data.forEach(function (item) { grid.appendChild(kartuUmkm(item)); });
+            })
+            .catch(function () { /* kartu contoh tetap tampil */ });
+        }
+
+        /* ----- Admin: UMKM ----- */
+        function resetFormUmkm() {
+          $("form-umkm").reset();
+          $("umkm-id").value = "";
+          $("umkm-foto-url").value = "";
+          $("umkm-foto-saat-ini").hidden = true;
+          $("umkm-foto-saat-ini").removeAttribute("src");
+          $("form-umkm-judul").textContent = "Tambah UMKM";
+          $("umkm-batal").hidden = true;
+        }
+        $("umkm-batal").addEventListener("click", function () {
+          resetFormUmkm();
+          pesanAdmin("Edit dibatalkan. Form siap untuk UMKM baru.");
+        });
+        function renderAdminUmkm() {
+          var wadah = $("admin-umkm-list");
+          wadah.textContent = "";
+          if (!adminUmkm.length) {
+            wadah.appendChild(buatEl("p", "admin-kosong",
+              "Belum ada UMKM tersimpan. Tambahkan UMKM pertama lewat form di atas."));
+            return;
+          }
+          var ul = buatEl("ul", "admin-list");
+          adminUmkm.forEach(function (item) {
+            var li = buatEl("li", "admin-list-item");
+            var foto = urlAman(item.foto_url);
+            if (foto) {
+              var thumb = buatEl("img", "admin-galeri-thumb");
+              thumb.src = foto;
+              thumb.alt = "";
+              thumb.loading = "lazy";
+              li.appendChild(thumb);
+            }
+            var info = buatEl("div", "info");
+            info.appendChild(buatEl("p", "judul-item", item.nama || "(tanpa nama)"));
+            info.appendChild(buatEl("p", "meta-item",
+              [item.kategori, item.pemilik, item.lokasi].filter(Boolean).join(" · ") || "detail belum diisi"));
+            li.appendChild(info);
+            var terbit = item.status !== "draft";
+            li.appendChild(buatEl("span", "badge-status " + (terbit ? "badge-terbit" : "badge-draft"),
+              terbit ? "Terbit" : "Draft"));
+            var btnEdit = buatEl("button", "btn btn-outline btn-kecil", "Edit");
+            btnEdit.type = "button";
+            btnEdit.addEventListener("click", function () { editUmkm(item); });
+            li.appendChild(btnEdit);
+            var btnHapus = buatEl("button", "btn btn-bahaya btn-kecil", "Hapus");
+            btnHapus.type = "button";
+            btnHapus.addEventListener("click", function () { hapusUmkm(item); });
+            li.appendChild(btnHapus);
+            ul.appendChild(li);
+          });
+          wadah.appendChild(ul);
+        }
+        function muatAdminUmkm() {
+          if (!db) return Promise.resolve();
+          return db.from("umkm").select("*")
+            .order("created_at", { ascending: true })
+            .then(function (hasil) {
+              if (hasil.error) throw hasil.error;
+              adminUmkm = hasil.data || [];
+              renderAdminUmkm();
+            })
+            .catch(function () {
+              adminUmkm = [];
+              var wadah = $("admin-umkm-list");
+              wadah.textContent = "";
+              wadah.appendChild(buatEl("p", "admin-kosong",
+                "Tabel umkm belum tersedia di Supabase. Jalankan berkas " +
+                "supabase-umkm.sql di SQL Editor Supabase (sekali saja), " +
+                "lalu muat ulang panel ini."));
+            });
+        }
+        function editUmkm(item) {
+          $("umkm-id").value = item.id;
+          $("umkm-nama").value = item.nama || "";
+          $("umkm-kategori").value = item.kategori || "";
+          $("umkm-deskripsi").value = item.deskripsi || "";
+          $("umkm-pemilik").value = item.pemilik || "";
+          $("umkm-lokasi").value = item.lokasi || "";
+          $("umkm-whatsapp").value = item.whatsapp || "";
+          $("umkm-status").value = item.status === "draft" ? "draft" : "terbit";
+          $("umkm-foto-url").value = item.foto_url || "";
+          $("umkm-foto").value = "";
+          var foto = urlAman(item.foto_url);
+          var img = $("umkm-foto-saat-ini");
+          if (foto) { img.src = foto; img.hidden = false; }
+          else { img.hidden = true; img.removeAttribute("src"); }
+          $("form-umkm-judul").textContent = "Edit UMKM";
+          $("umkm-batal").hidden = false;
+          $("form-umkm-judul").scrollIntoView({ behavior: "smooth", block: "start" });
+          $("umkm-nama").focus();
+        }
+        function hapusUmkm(item) {
+          mintaKonfirmasi("UMKM “" + (item.nama || "") + "” akan dihapus permanen. Lanjutkan?")
+            .then(function (ya) {
+              if (!ya) return;
+              db.from("umkm").delete().eq("id", item.id)
+                .then(function (hasil) {
+                  if (hasil.error) throw hasil.error;
+                  if ($("umkm-id").value === item.id) resetFormUmkm();
+                  pesanAdmin("UMKM berhasil dihapus.", "sukses");
+                  return Promise.all([muatAdminUmkm(), muatUmkmPublik()]);
+                })
+                .catch(function (error) {
+                  pesanAdmin(pesanError(error, "Gagal menghapus UMKM."), "gagal");
+                });
+            });
+        }
+        $("form-umkm").addEventListener("submit", function (event) {
+          event.preventDefault();
+          var nama = $("umkm-nama").value.trim();
+          if (!nama) {
+            pesanAdmin("Nama usaha wajib diisi.", "gagal");
+            $("umkm-nama").focus();
+            return;
+          }
+          var id = $("umkm-id").value;
+          var berkas = $("umkm-foto").files && $("umkm-foto").files[0];
+          var form = event.target;
+          setSibuk(form, true, "Menyimpan…");
+          var janjiFoto = berkas
+            ? unggahBerkas("foto-berita", berkas)
+            : Promise.resolve($("umkm-foto-url").value || null);
+          janjiFoto.then(function (fotoUrl) {
+              var payload = {
+                nama: nama,
+                kategori: $("umkm-kategori").value.trim() || null,
+                deskripsi: $("umkm-deskripsi").value.trim() || null,
+                pemilik: $("umkm-pemilik").value.trim() || null,
+                lokasi: $("umkm-lokasi").value.trim() || null,
+                whatsapp: $("umkm-whatsapp").value.trim() || null,
+                status: $("umkm-status").value,
+                foto_url: fotoUrl || null
+              };
+              return id
+                ? db.from("umkm").update(payload).eq("id", id)
+                : db.from("umkm").insert(payload);
+            })
+            .then(function (hasil) {
+              if (hasil.error) throw hasil.error;
+              resetFormUmkm();
+              pesanAdmin("UMKM berhasil disimpan.", "sukses");
+              return Promise.all([muatAdminUmkm(), muatUmkmPublik()]);
+            })
+            .catch(function (error) {
+              var msg = (error && error.message) || "";
+              if (/umkm/i.test(msg) && /(does not exist|schema cache|relation)/i.test(msg)) {
+                pesanAdmin("Tabel umkm belum dibuat di Supabase. Jalankan berkas supabase-umkm.sql di SQL Editor Supabase (sekali saja), lalu coba lagi.", "gagal");
+              } else {
+                pesanAdmin(pesanError(error, "Gagal menyimpan UMKM. Coba lagi."), "gagal");
               }
             })
             .then(function () { setSibuk(form, false); });
